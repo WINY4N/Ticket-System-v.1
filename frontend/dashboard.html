@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Ticket System</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <header class="dashboard-header">
+      <div class="header-content">
+        <h1>🎫 Ticket Dashboard</h1>
+        <div class="header-right">
+          <span id="username" class="username"></span>
+          <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="dashboard-main">
+      <!-- Statistics Section -->
+      <section class="stats-section">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Total Tickets</h3>
+            <p class="stat-number" id="totalTickets">0</p>
+          </div>
+          <div class="stat-card open">
+            <h3>Open</h3>
+            <p class="stat-number" id="openTickets">0</p>
+          </div>
+          <div class="stat-card in-progress">
+            <h3>In Progress</h3>
+            <p class="stat-number" id="inProgressTickets">0</p>
+          </div>
+          <div class="stat-card remediation">
+            <h3>Remediation</h3>
+            <p class="stat-number" id="remediationTickets">0</p>
+          </div>
+          <div class="stat-card closed">
+            <h3>Closed</h3>
+            <p class="stat-number" id="closedTickets">0</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filters Section -->
+      <section class="filters-section">
+        <h2>Filter Tickets</h2>
+        <div class="filters">
+          <select id="statusFilter" onchange="applyFilters()">
+            <option value="">All Status</option>
+            <option value="Open">Open</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Remediation">Remediation</option>
+            <option value="Closed">Closed</option>
+          </select>
+
+          <select id="companyFilter" onchange="applyFilters()">
+            <option value="">All Companies</option>
+            <!-- Will be populated dynamically -->
+          </select>
+
+          <button class="reset-btn" onclick="resetFilters()">Reset Filters</button>
+        </div>
+      </section>
+
+      <!-- Tickets Table Section -->
+      <section class="tickets-section">
+        <h2>All Tickets</h2>
+        <div class="table-wrapper">
+          <table class="tickets-table">
+            <thead>
+              <tr>
+                <th>Ticket ID</th>
+                <th>Subject</th>
+                <th>Customer</th>
+                <th>Company</th>
+                <th>Status</th>
+                <th>Priority</th>
+                <th>Created</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ticketsTableBody">
+              <tr class="loading-row">
+                <td colspan="8">Loading...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Pagination -->
+      <section class="pagination-section">
+        <div class="pagination" id="pagination"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal for Ticket Details -->
+  <div id="ticketModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <h2 id="modalTicketId"></h2>
+      
+      <div class="modal-body">
+        <div class="ticket-detail-group">
+          <label>Subject:</label>
+          <p id="modalSubject"></p>
+        </div>
+
+        <div class="ticket-detail-group">
+          <label>Customer:</label>
+          <p id="modalCustomer"></p>
+        </div>
+
+        <div class="ticket-detail-group">
+          <label>Email:</label>
+          <p id="modalEmail"></p>
+        </div>
+
+        <div class="ticket-detail-group">
+          <label>Phone:</label>
+          <p id="modalPhone"></p>
+        </div>
+
+        <div class="ticket-detail-group">
+          <label>Company:</label>
+          <p id="modalCompany"></p>
+        </div>
+
+        <div class="ticket-detail-group">
+          <label>Priority:</label>
+          <p id="modalPriority"></p>
+        </div>
+
+        <div class="ticket-detail-group">
+          <label>Status:</label>
+          <p id="modalStatus"></p>
+        </div>
+
+        <div class="ticket-detail-group">
+          <label>Detail:</label>
+          <p id="modalDetail"></p>
+        </div>
+
+        <div class="ticket-detail-group">
+          <label>Created:</label>
+          <p id="modalCreated"></p>
+        </div>
+
+        <div class="ticket-detail-group">
+          <label>Admin Notes:</label>
+          <textarea id="modalNotes" rows="4"></textarea>
+        </div>
+
+        <div class="ticket-detail-group">
+          <label>Update Status:</label>
+          <select id="statusSelect">
+            <option value="Open">Open</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Remediation">Remediation</option>
+            <option value="Closed">Closed</option>
+          </select>
+        </div>
+
+        <button class="save-btn" onclick="updateTicketStatus()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
